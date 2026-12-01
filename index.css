@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-navy-950 font-sans text-slate-100 antialiased;
+  background-image:
+    radial-gradient(60rem 40rem at 10% -10%, rgba(59, 130, 246, 0.16), transparent 60%),
+    radial-gradient(50rem 36rem at 100% 0%, rgba(139, 92, 246, 0.16), transparent 60%);
+  background-attachment: fixed;
+}
+::selection { background: rgba(139, 92, 246, 0.5); }
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-white/10 bg-white/[0.04] shadow-xl shadow-black/20 backdrop-blur-xl;
+  }
+  .glass-strong {
+    @apply rounded-2xl border border-white/15 bg-navy-900/70 shadow-xl shadow-black/30 backdrop-blur-xl;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-electric-400 via-violet-400 to-electric-300 bg-clip-text text-transparent;
+  }
+  .field {
+    @apply w-full rounded-lg border border-white/10 bg-navy-900/70 px-3 py-2 text-sm text-slate-100 outline-none transition
+      placeholder:text-slate-500 focus:border-electric-400/70 focus:ring-2 focus:ring-electric-400/40
+      aria-[invalid=true]:border-rose-400/70 aria-[invalid=true]:ring-rose-400/20;
+  }
+  .label { @apply mb-1 block text-xs font-medium uppercase tracking-wider text-slate-400; }
+}
+
+/* Keep keyboard focus clearly visible everywhere */
+:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+
+select.field option { background: #0a1030; color: #e2e8f0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+}
